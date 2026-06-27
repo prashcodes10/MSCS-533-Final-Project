@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:maps="clr-namespace:Microsoft.Maui.Controls.Maps;assembly=Microsoft.Maui.Controls.Maps"
+    x:Class="LocationHeatMapApp.MainPage"
+    Title="Location Heat Map">
+
+    <ContentPage.Resources>
+        <Style TargetType="Button">
+            <Setter Property="BackgroundColor" Value="#512BD4" />
+            <Setter Property="TextColor" Value="White" />
+            <Setter Property="CornerRadius" Value="10" />
+            <Setter Property="Padding" Value="14,8" />
+            <Setter Property="FontSize" Value="14" />
+        </Style>
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="Auto,*" BackgroundColor="White">
+
+        <VerticalStackLayout Padding="14" Spacing="10">
+
+            <Label
+                Text="Location Heat Map"
+                FontSize="28"
+                FontAttributes="Bold"
+                TextColor="Black"
+                HorizontalOptions="Center" />
+
+            <Label
+                x:Name="StatusLabel"
+                Text="Tap Track Location to save your current position."
+                FontSize="15"
+                TextColor="Black"
+                HorizontalOptions="Center" />
+
+            <Label
+                x:Name="CountLabel"
+                Text="Saved locations: 0"
+                FontSize="13"
+                TextColor="Gray"
+                HorizontalOptions="Center" />
+
+            <HorizontalStackLayout HorizontalOptions="Center" Spacing="10">
+                <Button Text="Track Location" Clicked="OnTrackLocationClicked" />
+                <Button Text="Show Heat Map" Clicked="OnShowHeatMapClicked" />
+                <Button Text="Clear" Clicked="OnClearClicked" />
+            </HorizontalStackLayout>
+
+        </VerticalStackLayout>
+
+        <maps:Map
+            x:Name="LocationMap"
+            Grid.Row="1"
+            IsShowingUser="True"
+            MapType="Street" />
+
+    </Grid>
+</ContentPage>
